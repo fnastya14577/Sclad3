@@ -1,0 +1,95 @@
+<Window x:Class="SkladControl.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Складской учёт — контроль сроков годности"
+ Height="760" Width="1240" MinHeight="600" MinWidth="950" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="Обновить данные" Click="Refresh_Click"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="AdminMenu" Header="Администрирование" IsEnabled="False">
+                <MenuItem Header="Добавить товар" Click="Product_Click"/>
+                <MenuItem Header="Редактировать товар" Tag="edit" Click="Product_Click"/>
+                <MenuItem Header="Удалить товар" Click="DeleteProduct_Click"/>
+                <MenuItem Header="Новый пользователь" Click="User_Click"/>
+                <MenuItem Header="Сохранить копию" Click="Backup_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Справка">
+                <MenuItem Header="О программе" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Готово"/>
+            </StatusBarItem>
+        </StatusBar>
+        <Grid Margin="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Управление складом" FontSize="26" FontWeight="Bold" Margin="4,4,4,14"/>
+            <Border Grid.Row="1" Background="#FFFFF0D8" BorderBrush="#FFE5B85C" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Уведомления о сроках годности" FontWeight="Bold" Foreground="#995500"/>
+                    <ItemsControl x:Name="AlertsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Margin="3"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <TabControl Grid.Row="2">
+                <TabItem Header="Партии">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Поиск:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="SearchBox" Width="240" Margin="8,0" Padding="5" TextChanged="Search_Changed"/>
+                            <ComboBox x:Name="StatusFilter" Width="140" SelectedIndex="0" SelectionChanged="Filter_Click">
+                                <ComboBoxItem Content="Все"/>
+                                <ComboBoxItem Content="В норме"/>
+                                <ComboBoxItem Content="Истекает скоро"/>
+                                <ComboBoxItem Content="Просрочено"/>
+                                <ComboBoxItem Content="Нет остатка"/>
+                            </ComboBox>
+                            <Button Content="Обновить" Click="Refresh_Click"/>
+                            <Button Content="Принять партию" Click="AddBatch_Click"/>
+                            <Button Content="Списать" Click="WriteOff_Click"/>
+                        </StackPanel>
+                        <DataGrid x:Name="BatchesGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="55"/>
+                                <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="*"/>
+                                <DataGridTextColumn Header="Номер партии" Binding="{Binding BatchNumber}" Width="130"/>
+                                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="90"/>
+                                <DataGridTextColumn Header="Остаток" Binding="{Binding Remaining}" Width="80"/>
+                                <DataGridTextColumn Header="Поступление" Binding="{Binding ReceiptDate,StringFormat=dd.MM.yyyy}" Width="110"/>
+                                <DataGridTextColumn Header="Годен до" Binding="{Binding ExpiryDate,StringFormat=dd.MM.yyyy}" Width="110"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+                <TabItem Header="Товары">
+                    <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="8"/>
+                </TabItem>
+                <TabItem Header="Списания">
+                    <DataGrid x:Name="WriteOffsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="8"/>
+                </TabItem>
+                <TabItem Header="Отчёт">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Сводка складских остатков" FontSize="20" FontWeight="Bold"/>
+                        <ScrollViewer MaxHeight="350" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="ReportText" Margin="0,14" FontSize="15" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                        <Button Content="Сохранить отчёт" HorizontalAlignment="Left" Click="SaveReport_Click"/>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>
