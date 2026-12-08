@@ -21,26 +21,19 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<WriteOff>().HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
-        modelBuilder.Entity<Batch>().Property(x => x.Remaining).IsConcurrencyToken();
-        modelBuilder.Entity<Product>().HasMany(x => x.Batches).WithOne(x => x.Product).HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<WriteOff>().HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<User>().HasIndex(x => x.Login).IsUnique();
         modelBuilder.Entity<Product>().Property(x => x.Price).HasPrecision(10, 2);
         modelBuilder.Entity<Batch>().Property(x => x.PurchasePrice).HasPrecision(10, 2);
         modelBuilder.Entity<Role>().HasData(
             new Role { Id = 1, Name = "Администратор", Description = "Полный доступ", AccessLevel = 2 },
             new Role { Id = 2, Name = "Кладовщик", Description = "Учёт партий и списаний", AccessLevel = 1 });
-        modelBuilder.Entity<User>().HasData(new User
-        {
-            Id = 1,
-            FullName = "Администратор системы",
-            Login = "admin",
-            PasswordHash = Passwords.Hash("Admin123!", "seed-admin-2026"),
-            RoleId = 1,
-            IsActive = true,
+        modelBuilder.Entity<User>().HasData(new User {
+            Id = 1, FullName = "Администратор системы", Login = "admin",
+            PasswordHash = "3Pw7Mkle/l2OJjuC9uYzRA==:BP9WZm4aYHbHOEWQ1jLIgeFuMSFJbkwBmr9pJr8hGYk=", RoleId = 1, IsActive = true,
             CreatedAt = new DateTime(2026, 1, 1)
         });
-        modelBuilder.Entity<User>().HasData(new User { Id = 2, FullName = "Кладовщик", Login = "keeper", PasswordHash = Passwords.Hash("Keeper123!", "seed-keeper-2026"), RoleId = 2, CreatedAt = new DateTime(2026, 1, 1) });
+        modelBuilder.Entity<User>().HasData(new User { Id = 2, FullName = "Кладовщик", Login = "keeper", PasswordHash = "Kt3M4IDKtj+b+xroUDerdQ==:3Bya2DZ0GOk/9g0lOisDeInfYMxRXndxRqWuxwTVkFI=", RoleId = 2, CreatedAt = new DateTime(2026, 1, 1) });
         modelBuilder.Entity<Category>().HasData(
             new Category { Id = 1, Name = "Продукты питания", Description = "Пищевые продукты" },
             new Category { Id = 2, Name = "Лекарства", Description = "Медицинские товары", RequiresSpecialConditions = true });

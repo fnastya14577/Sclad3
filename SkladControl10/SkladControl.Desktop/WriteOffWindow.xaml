@@ -1,19 +1,7 @@
 <Window x:Class="SkladControl.Desktop.WriteOffWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Списание партии" Height="260" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
-    <StackPanel Margin="18">
-        <TextBlock x:Name="BatchInfo" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12"/>
-        <TextBlock Text="Количество для списания"/>
-        <TextBox x:Name="QuantityBox" Padding="6" Margin="0,4,0,10"/>
-        <TextBlock Text="Причина"/>
-        <ComboBox x:Name="ReasonCombo" Padding="5" SelectedIndex="0">
-            <ComboBoxItem Content="Просрочка"/>
-            <ComboBoxItem Content="Порча"/>
-            <ComboBoxItem Content="Недостача"/>
-            <ComboBoxItem Content="Другое"/>
-        </ComboBox>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15">
-            <Button Content="Списать" Click="Save_Click"/>
-            <Button Content="Отмена" Click="Cancel_Click"/>
-        </StackPanel>
-    </StackPanel>
+ <StackPanel Margin="18"><TextBlock x:Name="BatchInfo" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+ <TextBlock Text="Количество для списания"/><TextBox x:Name="QuantityBox" Padding="6" Margin="0,4,0,10"/>
+ <TextBlock Text="Причина"/><ComboBox x:Name="ReasonCombo" Padding="5" SelectedIndex="0"><ComboBoxItem Content="Просрочка"/><ComboBoxItem Content="Порча"/><ComboBoxItem Content="Недостача"/><ComboBoxItem Content="Другое"/></ComboBox>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15"><Button Content="Списать" Click="Save_Click"/><Button Content="Отмена" Click="Cancel_Click"/></StackPanel></StackPanel>
 </Window>

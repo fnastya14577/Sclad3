@@ -16,8 +16,6 @@ public partial class WriteOffWindow : Window
         BatchInfo.Text = $"Партия: {batch.BatchNumber}; товар: {batch.Product?.Name}; доступно: {batch.Remaining}";
     }
     /// <summary>Проверяет введённое количество и подтверждает операцию.</summary>
-    /// <param name="sender">Источник события.</param>
-    /// <param name="e">Аргументы события.</param>
     private void Save_Click(object sender, RoutedEventArgs e)
     {
         if (!int.TryParse(QuantityBox.Text, out var value) || value <= 0) { MessageBox.Show("Введите положительное целое количество."); return; }
@@ -26,7 +24,5 @@ public partial class WriteOffWindow : Window
         DialogResult = true;
     }
     /// <summary>Отменяет операцию списания.</summary>
-    /// <param name="sender">Источник события.</param>
-    /// <param name="e">Аргументы события.</param>
     private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
 }

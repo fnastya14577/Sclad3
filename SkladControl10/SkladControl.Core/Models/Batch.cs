@@ -28,9 +28,18 @@ public class Batch
     /// <param name="today">Дата, относительно которой выполняется проверка.</param>
     /// <param name="warningDays">Количество дней для предупреждения.</param>
     /// <returns>Новое текстовое состояние партии.</returns>
+    public void WriteOff(int amount)
+    {
+        if (amount <= 0 || amount > Remaining) throw new ArgumentOutOfRangeException(nameof(amount));
+        Remaining -= amount;
+    }
     public string CalculateStatus(DateTime? today = null, int warningDays = 7)
     {
-        new SkladControl.Core.Patterns.BatchStateContext().Apply(this, today ?? DateTime.Today, warningDays);
+        var current = (today ?? DateTime.Today).Date;
+        var daysLeft = (ExpiryDate.Date - current).Days;
+        Status = Remaining <= 0 ? "Нет остатка" :
+            daysLeft < 0 ? "Просрочено" :
+            daysLeft <= warningDays ? "Истекает скоро" : "В норме";
         return Status;
     }
 }

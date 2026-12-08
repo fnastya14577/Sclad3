@@ -10,6 +10,7 @@ public class WriteOff
     public Batch? Batch { get; set; }
     /// <summary>Идентификатор пользователя, оформившего списание.</summary>
     public int UserId { get; set; }
+    public User? User { get; set; }
     /// <summary>Количество списанного товара.</summary>
     public int Quantity { get; set; }
     /// <summary>Дата и время операции.</summary>
