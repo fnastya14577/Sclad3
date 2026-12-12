@@ -30,10 +30,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             new Role { Id = 2, Name = "Кладовщик", Description = "Учёт партий и списаний", AccessLevel = 1 });
         modelBuilder.Entity<User>().HasData(new User {
             Id = 1, FullName = "Администратор системы", Login = "admin",
-            PasswordHash = "3Pw7Mkle/l2OJjuC9uYzRA==:BP9WZm4aYHbHOEWQ1jLIgeFuMSFJbkwBmr9pJr8hGYk=", RoleId = 1, IsActive = true,
+            PasswordHash = "3Pw7Mkle/l2OJjuC9uYzRA==:2nAVOeS+o+/iDGYzwLrqLfggdHPa8ODMn52SSn+QzRU=", RoleId = 1, IsActive = true,
             CreatedAt = new DateTime(2026, 1, 1)
         });
-        modelBuilder.Entity<User>().HasData(new User { Id = 2, FullName = "Кладовщик", Login = "keeper", PasswordHash = "Kt3M4IDKtj+b+xroUDerdQ==:3Bya2DZ0GOk/9g0lOisDeInfYMxRXndxRqWuxwTVkFI=", RoleId = 2, CreatedAt = new DateTime(2026, 1, 1) });
+        modelBuilder.Entity<User>().HasData(new User { Id = 2, FullName = "Кладовщик", Login = "keeper", PasswordHash = "Kt3M4IDKtj+b+xroUDerdQ==:wtnB//Pp6VyoHvL74BhHHATL9D5NgQt0q6ipn+z7SMc=", RoleId = 2, CreatedAt = new DateTime(2026, 1, 1) });
         modelBuilder.Entity<Category>().HasData(
             new Category { Id = 1, Name = "Продукты питания", Description = "Пищевые продукты" },
             new Category { Id = 2, Name = "Лекарства", Description = "Медицинские товары", RequiresSpecialConditions = true });

@@ -1,18 +1,32 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using SkladControl.Core.Models;
 namespace SkladControl.Desktop;
-public class LoginWindow : Window
+public partial class LoginWindow : Window
 {
-    private readonly TextBox login = new();
-    private readonly PasswordBox password = new();
-    public string Login => login.Text.Trim();
-    public string Password => password.Password;
-    public LoginWindow()
+    private readonly Func<string,string,User?> authenticate;
+    public User? AuthenticatedUser { get; private set; }
+    public LoginWindow(Func<string,string,User?> authenticate)
     {
-        Title = "Вход в систему"; Width = 360; Height = 240; WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var panel = new StackPanel { Margin = new Thickness(20) };
-        panel.Children.Add(new TextBlock { Text = "Логин" }); panel.Children.Add(login);
-        panel.Children.Add(new TextBlock { Text = "Пароль" }); panel.Children.Add(password);
-        var button = new Button { Content = "Войти", IsDefault = true }; button.Click += (_, _) => DialogResult = true; panel.Children.Add(button); Content = panel;
+        this.authenticate = authenticate;
+        InitializeComponent();
+        Loaded += (_, _) => LoginBox.Focus();
     }
+    private void ShowPassword_Click(object sender, RoutedEventArgs e)
+    {
+        if (ShowPassword.IsChecked == true) { VisiblePassword.Text = SecretBox.Password; SecretBox.Visibility = Visibility.Collapsed; VisiblePassword.Visibility = Visibility.Visible; }
+        else { SecretBox.Password = VisiblePassword.Text; VisiblePassword.Visibility = Visibility.Collapsed; SecretBox.Visibility = Visibility.Visible; }
+    }
+    private void SignIn_Click(object sender, RoutedEventArgs e)
+    {
+        var name = LoginBox.Text.Trim();
+        var password = ShowPassword.IsChecked == true ? VisiblePassword.Text : SecretBox.Password;
+        if (name.Length == 0 || password.Length == 0) { ErrorText.Text = "Введите логин и пароль."; return; }
+        try { AuthenticatedUser = authenticate(name,password); }
+        catch (Exception) { ErrorText.Text = "Не удалось выполнить вход. Проверьте базу данных."; return; }
+        if (AuthenticatedUser == null) { ErrorText.Text = "Неверный логин или пароль."; return; }
+        DialogResult = true;
+    }
+    private void Forgot_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this, "Для восстановления доступа обратитесь к администратору склада.\n\nДля новой учебной базы: admin или keeper, пароль 123.", "Восстановление доступа", MessageBoxButton.OK, MessageBoxImage.Information);
 }

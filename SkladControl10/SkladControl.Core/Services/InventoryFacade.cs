@@ -26,8 +26,8 @@ public class InventoryFacade(AppDbContext db, BatchService batches)
     /// <param name="userId">Идентификатор пользователя.</param>
     /// <param name="reason">Причина операции.</param>
     /// <param name="token">Токен отмены.</param>
-    public Task<WriteOff> WriteOffAsync(int batchId, int quantity, int userId, string reason, CancellationToken token = default) =>
-        batches.WriteOffAsync(batchId, quantity, userId, reason, token);
+    public Task<WriteOff> WriteOffAsync(int batchId, int quantity, int userId, string reason, CancellationToken token = default, string comment = "") =>
+        batches.WriteOffAsync(batchId, quantity, userId, reason, token, comment);
     /// <summary>Возвращает список уведомлений, сформированных проверкой партий.</summary>
     /// <param name="observer">Наблюдатель, хранящий сообщения.</param>
     public IReadOnlyList<string> GetAlerts(InMemoryExpiryObserver observer) => observer.Messages;

@@ -31,11 +31,12 @@ public partial class AddBatchWindow : Window
         if (!int.TryParse(QuantityBox.Text, out var qty) || qty <= 0) { MessageBox.Show("Количество должно быть целым числом больше нуля."); return; }
         if (string.IsNullOrWhiteSpace(BatchNumberBox.Text)) { MessageBox.Show("Укажите номер партии."); return; }
         if (ExpiryPicker.SelectedDate is not DateTime expiry || expiry.Date < DateTime.Today) { MessageBox.Show("Укажите корректный срок годности."); return; }
+        if (!decimal.TryParse(PurchasePriceBox.Text, out var price) || price < 0) { MessageBox.Show("Укажите неотрицательную цену закупки."); return; }
         try
         {
             using var scope = _provider.CreateScope();
             var facade = scope.ServiceProvider.GetRequiredService<InventoryFacade>();
-            await facade.ReceiveBatchAsync(new Batch { ProductId = product.Id, BatchNumber = BatchNumberBox.Text.Trim(), Quantity = qty, Remaining = qty, ExpiryDate = expiry, ReceiptDate = DateTime.Today });
+            await facade.ReceiveBatchAsync(new Batch { PurchasePrice = price, ProductId = product.Id, BatchNumber = BatchNumberBox.Text.Trim(), Quantity = qty, Remaining = qty, ExpiryDate = expiry, ReceiptDate = DateTime.Today });
             DialogResult = true;
         }
         catch (Exception ex) { MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning); }

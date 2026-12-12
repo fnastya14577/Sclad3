@@ -1,11 +1,11 @@
 <Window x:Class="SkladControl.Desktop.AddBatchWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Приём партии" Height="390" Width="430" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
- <Grid Margin="18"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Приём партии" Height="470" Width="430" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+ <Grid Margin="18"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
  <TextBlock Text="Новая партия товара" FontSize="20" FontWeight="Bold" Margin="0,0,0,14"/>
  <StackPanel Grid.Row="1" Margin="0,5"><TextBlock Text="Товар"/><ComboBox x:Name="ProductCombo" DisplayMemberPath="Name" Padding="5"/></StackPanel>
  <StackPanel Grid.Row="2" Margin="0,5"><TextBlock Text="Номер партии"/><TextBox x:Name="BatchNumberBox" Padding="5"/></StackPanel>
  <StackPanel Grid.Row="3" Margin="0,5"><TextBlock Text="Количество"/><TextBox x:Name="QuantityBox" Padding="5"/></StackPanel>
  <StackPanel Grid.Row="4" Margin="0,5"><TextBlock Text="Срок годности"/><DatePicker x:Name="ExpiryPicker"/></StackPanel>
- <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14"><Button Content="Сохранить" Click="Save_Click"/><Button Content="Отмена" Click="Cancel_Click"/></StackPanel>
+ <StackPanel Grid.Row="5" Margin="0,5"><TextBlock Text="Цена закупки"/><TextBox x:Name="PurchasePriceBox" Text="0"/></StackPanel><StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14"><Button Content="Сохранить" Click="Save_Click"/><Button Content="Отмена" Click="Cancel_Click"/></StackPanel>
  </Grid>
 </Window>

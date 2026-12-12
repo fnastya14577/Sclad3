@@ -7,6 +7,7 @@ public partial class WriteOffWindow : Window
     /// <summary>Количество, подтверждённое пользователем.</summary>
     public int Quantity { get; private set; }
     /// <summary>Причина списания, подтверждённая пользователем.</summary>
+    public string Comment => CommentBox.Text.Trim();
     public string Reason { get; private set; } = "";
     /// <summary>Создаёт диалог для выбранной партии.</summary>
     /// <param name="batch">Партия, из которой списывается товар.</param>

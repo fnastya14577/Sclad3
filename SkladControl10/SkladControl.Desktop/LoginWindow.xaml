@@ -1,0 +1,29 @@
+<Window x:Class="SkladControl.Desktop.LoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Складской учёт — вход" Width="760" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Background="#F5F7F5" FontFamily="Segoe UI" Foreground="#34443F" FontSize="14">
+ <Grid Margin="20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#DFEAE3" CornerRadius="10" Padding="26">
+   <StackPanel VerticalAlignment="Center">
+    <Viewbox Width="66" Height="66" HorizontalAlignment="Left" Margin="0,0,0,24"><Canvas Width="64" Height="64"><Path Stroke="#527460" StrokeThickness="2.5" StrokeLineJoin="Round" Data="M 8,20 L 32,8 L 56,20 L 56,46 L 32,58 L 8,46 Z M 8,20 L 32,33 L 56,20 M 32,33 L 32,58 M 20,14 L 44,27"/></Canvas></Viewbox>
+    <TextBlock Text="Складской учёт" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <TextBlock Text="Управление запасами и контроль сроков годности товаров" TextWrapping="Wrap" Margin="0,14,0,0" LineHeight="22"/>
+    <Border Background="#B9CFC0" Height="1" Margin="0,28,0,18"/>
+    <TextBlock Text="Информационная система" FontSize="12" Foreground="#52675A"/>
+   </StackPanel>
+  </Border>
+  <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="30" Margin="12,0,0,0">
+   <StackPanel>
+    <TextBlock Text="Добро пожаловать!" FontSize="25" FontWeight="SemiBold"/>
+    <TextBlock Text="Войдите в свою учётную запись" Foreground="#65776D" Margin="0,7,0,24"/>
+    <TextBlock Text="Логин" FontWeight="Medium" Margin="0,0,0,6"/>
+    <TextBox x:Name="LoginBox" Height="40" VerticalContentAlignment="Center"/>
+    <TextBlock Text="Пароль" FontWeight="Medium" Margin="0,16,0,6"/>
+    <Grid><PasswordBox x:Name="SecretBox" Height="40" VerticalContentAlignment="Center"/><TextBox x:Name="VisiblePassword" Height="40" Visibility="Collapsed" VerticalContentAlignment="Center"/></Grid>
+    <CheckBox x:Name="ShowPassword" Content="Показать пароль" Margin="0,12,0,0" Click="ShowPassword_Click"/>
+    <TextBlock x:Name="ErrorText" Foreground="#A04444" TextWrapping="Wrap" MinHeight="28" Margin="0,10,0,0"/>
+    <Button Content="Войти" IsDefault="True" Height="44" Margin="0" FontWeight="SemiBold" Click="SignIn_Click" Background="#C4DCCD"/>
+    <TextBlock HorizontalAlignment="Center" Margin="0,16,0,0"><Hyperlink Foreground="#486C58" Click="Forgot_Click">Забыли пароль?</Hyperlink></TextBlock>
+    <Button Content="Выход" IsCancel="True" Margin="0,14,0,0" Background="#F5F7F5"/>
+   </StackPanel>
+  </Border>
+ </Grid>
+</Window>

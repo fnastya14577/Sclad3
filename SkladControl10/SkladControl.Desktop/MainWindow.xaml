@@ -7,11 +7,11 @@
    <MenuItem x:Name="AdminMenu" Header="Администрирование" Visibility="Collapsed"><MenuItem Header="Резервная копия базы" Click="Backup_Click"/></MenuItem><MenuItem Header="_Справка"><MenuItem Header="О программе" Click="About_Click"/></MenuItem>
   </Menu>
   <StatusBar DockPanel.Dock="Bottom"><StatusBarItem><TextBlock x:Name="StatusText" Text="Готово"/></StatusBarItem></StatusBar>
-  <Grid Margin="14">
+  <Grid Margin="20">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-   <TextBlock Text="Управление складом" FontSize="26" FontWeight="Bold" Margin="4,4,4,14"/>
-   <Border Grid.Row="1" Background="#FFFFF0D8" BorderBrush="#FFE5B85C" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
-    <StackPanel><TextBlock Text="Уведомления о сроках годности" FontWeight="Bold" Foreground="#995500"/>
+   <TextBlock Text="Управление складом" FontSize="28" FontWeight="Bold" Margin="4,4,4,14"/>
+   <Border Grid.Row="1" Background="#FFF5E7" BorderBrush="#E7CDA8" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+    <StackPanel><TextBlock Text="Уведомления о сроках годности" FontWeight="Bold" Foreground="#805D37"/>
      <ItemsControl x:Name="AlertsList"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Margin="3"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
     </StackPanel>
    </Border>
@@ -23,7 +23,7 @@
        <ComboBox x:Name="StatusFilter" Width="140" SelectedIndex="0" SelectionChanged="Filter_Changed"><ComboBoxItem Content="Все"/><ComboBoxItem Content="В норме"/><ComboBoxItem Content="Истекает скоро"/><ComboBoxItem Content="Просрочено"/><ComboBoxItem Content="Нет остатка"/></ComboBox><Button Content="Обновить" Click="Refresh_Click"/><Button Content="Принять партию" Click="AddBatch_Click"/><Button Content="Списать" Click="WriteOff_Click"/>
       </StackPanel>
       <DataGrid x:Name="BatchesGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single">
-       <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Status}" Value="Просрочено"><Setter Property="Background" Value="#FFFFDDDD"/></DataTrigger><DataTrigger Binding="{Binding Status}" Value="Истекает скоро"><Setter Property="Background" Value="#FFFFEBC5"/></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle><DataGrid.Columns>
+       <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Status}" Value="Просрочено"><Setter Property="Background" Value="#F5DEDF"/></DataTrigger><DataTrigger Binding="{Binding Status}" Value="Истекает скоро"><Setter Property="Background" Value="#FAEBD5"/></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle><DataGrid.Columns>
         <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="55"/>
         <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="*"/>
         <DataGridTextColumn Header="Номер партии" Binding="{Binding BatchNumber}" Width="130"/>

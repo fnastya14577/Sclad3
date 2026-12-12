@@ -45,7 +45,7 @@ public class BatchService(AppDbContext db, ExpiryNotifier notifier, BatchStateCo
     /// <param name="reason">Причина списания.</param>
     /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Созданный документ списания.</returns>
-    public async Task<WriteOff> WriteOffAsync(int batchId, int amount, int userId, string reason, CancellationToken cancellationToken = default)
+    public async Task<WriteOff> WriteOffAsync(int batchId, int amount, int userId, string reason, CancellationToken cancellationToken = default, string comment = "")
     {
         if (amount <= 0) throw new ArgumentException("Количество должно быть больше нуля.");
         if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Укажите причину списания.");
@@ -56,7 +56,7 @@ public class BatchService(AppDbContext db, ExpiryNotifier notifier, BatchStateCo
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         batch.WriteOff(amount);
         stateContext.Apply(batch, DateTime.Today);
-        var writeOff = new WriteOff { BatchId = batchId, UserId = userId, Quantity = amount, Reason = reason.Trim(), Date = DateTime.Now };
+        var writeOff = new WriteOff { BatchId = batchId, UserId = userId, Quantity = amount, Reason = reason.Trim(), Comment = comment.Trim(), Date = DateTime.Now };
         db.WriteOffs.Add(writeOff);
         await db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);

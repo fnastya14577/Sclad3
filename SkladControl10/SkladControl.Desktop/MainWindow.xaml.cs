@@ -17,7 +17,7 @@ public partial class MainWindow : Window
     private List<WriteOff> _writeOffs = [];
     private readonly InMemoryExpiryObserver _observer = new();
     /// <summary>Создаёт окно и настраивает зависимости приложения.</summary>
-    public MainWindow()
+    public MainWindow(User user)
     {
         InitializeComponent();
         var services = new ServiceCollection();
@@ -29,27 +29,11 @@ public partial class MainWindow : Window
         services.AddScoped<BatchService>();
         services.AddScoped<InventoryFacade>();
         _provider = services.BuildServiceProvider();
-        Loaded += async (_, _) => { if (!await SignInAsync()) { Close(); return; } await RefreshAsync(); };
-    }
-    private async Task<bool> SignInAsync()
-    {
-        using var scope = _provider.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await db.Database.EnsureCreatedAsync();
-        while (true)
-        {
-            var login = new LoginWindow { Owner = this };
-            if (login.ShowDialog() != true) return false;
-            var user = await db.Users.Include(x => x.Role).SingleOrDefaultAsync(x => x.Login == login.Login && x.IsActive);
-            if (user != null && Passwords.Verify(login.Password, user.PasswordHash))
-            {
-                _user = user;
-                Title = $"Складской учёт — {user.FullName} ({user.Role?.Name})";
-                AdminTab.Visibility = AdminMenu.Visibility = ProductActions.Visibility = user.RoleId == 1 ? Visibility.Visible : Visibility.Collapsed;
-                return true;
-            }
-            MessageBox.Show("Неверный логин или пароль.");
-        }
+        _user = user;
+        Title = $"Складской учёт — {user.FullName} ({user.Role?.Name})";
+        AdminTab.Visibility = AdminMenu.Visibility = ProductActions.Visibility = user.RoleId == 1 ? Visibility.Visible : Visibility.Collapsed;
+        Loaded += async (_, _) => await RefreshAsync();
+        Closed += (_, _) => _provider.Dispose();
     }
     private async void AddProduct_Click(object sender, RoutedEventArgs e)
     {
@@ -126,7 +110,7 @@ public partial class MainWindow : Window
         {
             using var scope = _provider.CreateScope();
             var facade = scope.ServiceProvider.GetRequiredService<InventoryFacade>();
-            await facade.WriteOffAsync(batch.Id, dialog.Quantity, _user!.Id, dialog.Reason);
+            await facade.WriteOffAsync(batch.Id, dialog.Quantity, _user!.Id, dialog.Reason, comment: dialog.Comment);
             await RefreshAsync();
             MessageBox.Show("Списание успешно зарегистрировано.");
         }
@@ -141,7 +125,7 @@ public partial class MainWindow : Window
     }
     /// <summary>Показывает сведения о курсовом проекте.</summary>
     private void About_Click(object sender, RoutedEventArgs e) =>
-        MessageBox.Show("Система складского учёта и контроля сроков годности\nКурсовой проект\nИсполнитель: Федорова Анастасия Евгеньевна\nГруппа: 3пк1", "О программе");
+        MessageBox.Show("Разработка системы управления складом с учетом сроков годности товаров\nКурсовой проект\nИсполнитель: Федорова Анастасия Евгеньевна\nГруппа: 3пк1", "О программе");
     /// <summary>Закрывает главное окно.</summary>
     private void Exit_Click(object sender, RoutedEventArgs e) => Close();
     /// <summary>Освобождает контейнер зависимостей при закрытии окна.</summary>
