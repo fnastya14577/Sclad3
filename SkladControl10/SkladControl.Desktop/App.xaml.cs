@@ -8,10 +8,10 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
         try
         {
-            var path = Path.Combine(AppContext.BaseDirectory, "sklad-control-v2.db");
-            var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite($"Data Source={path}").Options;
+            var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(WarehouseConnection.Value).Options;
             using var db = new AppDbContext(options);
             db.Database.EnsureCreated();
             // Обновляем только неизменённые исходные демонстрационные пароли.

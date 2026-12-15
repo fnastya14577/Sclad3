@@ -18,7 +18,7 @@ public sealed class NormalBatchState : IBatchState
     /// <summary>Назначает состояние партии.</summary>
     /// <param name="batch">Партия для проверки.</param>
     /// <param name="today">Текущая дата.</param>
-    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Нет остатка" : "В норме";
+    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Использована" : "В норме";
 }
 /// <summary>Состояние партии, срок которой скоро закончится.</summary>
 public sealed class ExpiringBatchState : IBatchState
@@ -28,7 +28,7 @@ public sealed class ExpiringBatchState : IBatchState
     /// <summary>Назначает состояние партии.</summary>
     /// <param name="batch">Партия для проверки.</param>
     /// <param name="today">Текущая дата.</param>
-    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Нет остатка" : Name;
+    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Использована" : Name;
 }
 /// <summary>Состояние партии с истёкшим сроком годности.</summary>
 public sealed class ExpiredBatchState : IBatchState
@@ -38,7 +38,7 @@ public sealed class ExpiredBatchState : IBatchState
     /// <summary>Назначает состояние партии.</summary>
     /// <param name="batch">Партия для проверки.</param>
     /// <param name="today">Текущая дата.</param>
-    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Нет остатка" : Name;
+    public void Apply(Batch batch, DateTime today) => batch.Status = batch.Remaining <= 0 ? "Использована" : Name;
 }
 /// <summary>Контекст паттерна State, выбирающий состояние партии.</summary>
 public sealed class BatchStateContext

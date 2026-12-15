@@ -24,7 +24,7 @@ public class BatchTests
     public void CalculateStatus_WhenNoRemaining_ReturnsNoStock()
     {
         var batch = new Batch { Remaining = 0, ExpiryDate = new DateTime(2025, 1, 1) };
-        Assert.Equal("Нет остатка", batch.CalculateStatus(new DateTime(2026, 1, 1)));
+        Assert.Equal("Использована", batch.CalculateStatus(new DateTime(2026, 1, 1)));
     }
     /// <summary>Проверяет выбор состояния паттерном State.</summary>
     [Fact]

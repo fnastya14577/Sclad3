@@ -37,7 +37,7 @@ public class Batch
     {
         var current = (today ?? DateTime.Today).Date;
         var daysLeft = (ExpiryDate.Date - current).Days;
-        Status = Remaining <= 0 ? "Нет остатка" :
+        Status = Remaining <= 0 ? "Использована" :
             daysLeft < 0 ? "Просрочено" :
             daysLeft <= warningDays ? "Истекает скоро" : "В норме";
         return Status;

@@ -5,7 +5,7 @@ using SkladControl.Core.Patterns;
 using SkladControl.Core.Services;
 var builder = WebApplication.CreateBuilder(args);
 var dbFile = Path.Combine(builder.Environment.ContentRootPath, "sklad-control.db");
-builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlite($"Data Source={dbFile}"));
+builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(WarehouseConnection.Value));
 builder.Services.AddSingleton<ExpiryNotifier>();
 builder.Services.AddSingleton<BatchStateContext>();
 builder.Services.AddScoped<BatchService>();
