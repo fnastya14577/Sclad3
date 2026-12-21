@@ -3,5 +3,6 @@
  <ItemGroup>
   <ProjectReference Include="..\SkladControl.Core\SkladControl.Core.csproj" />
   <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+  <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.0.0" />
  </ItemGroup>
 </Project>
